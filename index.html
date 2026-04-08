@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WebPoop V2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>WebPoop V2</h1>
+      <div class="controls">
+        <input id="file-input" type="file" multiple webkitdirectory directory />
+        <button id="load-ffmpeg">Load ffmpeg</button>
+        <button id="auto-ytp">Auto Generate YTP</button>
+        <button id="export-btn">Export</button>
+        <span id="ffmpeg-status">ffmpeg: idle</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="left-pane">
+        <h2>File Manager</h2>
+        <div id="file-list"></div>
+      </section>
+
+      <section class="center-pane">
+        <h2>Preview</h2>
+        <div id="preview-container">
+          <video id="preview-video" controls></video>
+          <audio id="preview-audio" controls></audio>
+          <img id="preview-image" alt="preview" />
+        </div>
+
+        <h2>Effects</h2>
+        <div class="effects">
+          <label><input type="checkbox" id="fx-datamosh"> Datamosh</label>
+          <label><input type="checkbox" id="fx-sentencemix"> Sentence Mix</label>
+          <label><input type="checkbox" id="fx-pitch"> Pitch Shift</label>
+          <label><input type="checkbox" id="fx-reverse"> Reverse</label>
+          <label><input type="checkbox" id="fx-stutter"> Stutter</label>
+          <label><input type="checkbox" id="fx-zoom"> Random Zoom</label>
+        </div>
+
+        <div class="sliders">
+          <label>Datamosh intensity <input id="datamosh-int" type="range" min="1" max="20" value="5"></label>
+          <label>Sentence segments <input id="sentence-segs" type="range" min="2" max="12" value="6"></label>
+          <label>Pitch semitones <input id="pitch-amt" type="range" min="-12" max="12" value="3"></label>
+          <label>Stutter repeats <input id="stutter-amt" type="range" min="1" max="10" value="3"></label>
+        </div>
+      </section>
+
+      <section class="right-pane">
+        <h2>Timeline</h2>
+        <div id="timeline">
+          <div class="track" data-track="video">Video Track</div>
+          <div class="track" data-track="overlay">Overlay Track</div>
+          <div class="track" data-track="audio">Audio Track</div>
+        </div>
+
+        <h2>Log</h2>
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <footer>
+      <small>WebPoop V2 — Runs fully in browser with ffmpeg.wasm</small>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
